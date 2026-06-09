@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สุขสันต์วันเกิดพี่เปิ้ล</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap');
+        body { font-family: 'Kanit', sans-serif; }
+        .fade-in { animation: fadeIn 0.8s forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .balloon { position: fixed; bottom: -100px; animation: floatUp 4s linear forwards; font-size: 2rem; pointer-events: none; }
+        @keyframes floatUp { to { transform: translateY(-110vh); } }
+    </style>
+</head>
+<body class="bg-pink-100 min-h-screen flex items-center justify-center p-4 overflow-hidden">
+
+    <div id="card" class="bg-white/90 backdrop-blur-sm p-8 rounded-3xl shadow-2xl max-w-md w-full text-center space-y-6 relative z-10 border-4 border-white">
+        <div class="flex justify-center gap-4 text-4xl mb-4">
+            <span>🧸</span>
+            <span>🐶</span>
+        </div>
+        <div id="content" class="text-xl text-gray-700 leading-relaxed min-h-[150px]">
+            <h1 class="text-3xl font-bold text-pink-600 mb-4">สุขสันต์วันเกิดนะคะพี่เปิ้ล ❤️</h1>
+            <p id="message" class="italic text-lg text-gray-800"></p>
+        </div>
+        
+        <button id="nextBtn" onclick="nextStep()" class="bg-pink-500 hover:bg-pink-600 text-white font-semibold py-3 px-8 rounded-full transition transform hover:scale-105 shadow-lg">
+            คลิกอ่านคำอวยพรนะคะ
+        </button>
+    </div>
+
+    <script>
+        const messages = [
+            "ถ้าจะให้พูดว่าพี่เป็นใครสำหรับน้อง…คงไม่ใช่แค่ “พี่สาว” แต่พี่คือคนสำคัญในชีวิต",
+            "พี่คือคนที่คอยอยู่ข้าง ๆ ในวันที่น้องไม่ไหว และยังคงยิ้มให้กันได้แม้ในวันที่เหนื่อยที่สุด",
+            "ขอบคุณสำหรับทุกครั้งที่พี่คอยรับฟัง โดยไม่ตัดสิน คอยปลอบ คอยให้กำลังใจ และเป็นที่พักพิงให้กับน้องเสมอ",
+            "บางเรื่องที่น้องผ่านมาได้…ก็เพราะยังมีพี่เปิ้ลอยู่ตรงนี้",
+            "วันเกิดปีนี้ น้องอยากให้พี่ได้รับความรักมาก ๆ เหมือนที่พี่เคยมอบให้คนอื่น",
+            "ขอให้พี่สุขภาพแข็งแรง ไม่เจ็บไม่ป่วย มีแต่ความสบายใจ และมีรอยยิ้มที่เกิดจากความสุขจริง ๆ ไม่ใช่ความอดทน",
+            "ถ้าวันไหนพี่เหนื่อย ขอให้พี่รู้ไว้ว่ายังมีน้องคนนี้ที่รักและเป็นห่วงพี่เสมอ",
+            "ไม่ว่าจะอยู่ใกล้หรือไกล พี่จะยังเป็น “คนสำคัญที่สุดคนหนึ่งในชีวิตน้อง” ตลอดไป",
+            "สุขสันต์วันเกิดนะคะพี่เปิ้ล 🎂",
+            "ไม่รู้ว่าของขวัญจะถูกใจไหม แต่อยากให้พี่ดูแลสุขภาพ พักผ่อนแบบสวย ๆ 555",
+            "เลยซื้อของพร้อมนอนมาให้ 555",
+            "รักพี่มากจริง ๆ ❤️"
+        ];
+
+        let index = 0;
+        const msgElement = document.getElementById('message');
+        const btnElement = document.getElementById('nextBtn');
+
+        function createBalloon() {
+            const balloon = document.createElement('div');
+            balloon.className = 'balloon';
+            balloon.innerHTML = '🎈';
+            balloon.style.left = Math.random() * 100 + 'vw';
+            balloon.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(balloon);
+            setTimeout(() => balloon.remove(), 4000);
+        }
+
+        function nextStep() {
+            if (index < messages.length) {
+                msgElement.classList.remove('fade-in');
+                void msgElement.offsetWidth;
+                msgElement.textContent = messages[index];
+                msgElement.classList.add('fade-in');
+                createBalloon();
+                index++;
+                
+                if (index === messages.length) {
+                    btnElement.textContent = "รักพี่เปิ้ลที่สุด!";
+                    btnElement.classList.add('bg-red-500');
+                } else {
+                    btnElement.textContent = "อ่านต่อ...";
+                }
+            } else {
+                for(let i=0; i<10; i++) createBalloon();
+            }
+        }
+    </script>
+</body>
+</html>
